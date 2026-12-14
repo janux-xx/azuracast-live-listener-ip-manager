@@ -33,7 +33,7 @@ A successful `killclient` request is not, by itself, proof that the IP is perman
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/azuracast-live-listener-ip-manager.git
+git clone https://github.com/janux-xx/azuracast-live-listener-ip-manager.git
 cd azuracast-live-listener-ip-manager
 
 cp config.env.example config.env
