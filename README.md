@@ -1,4 +1,4 @@
-# AzuraCast Live Listener IP Manager
+# AzuraCast Live Listener IP Manager (No station restart required)
 
 A Bash utility for managing IPv4/IPv6 entries in an AzuraCast station's `ip_bans.txt` file and requesting disconnection of matching active listeners through the Icecast admin API.
 
