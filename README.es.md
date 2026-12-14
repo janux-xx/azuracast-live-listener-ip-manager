@@ -33,7 +33,7 @@ Que la solicitud `killclient` se procese no demuestra, por sí solo, que la IP q
 ## Instalación
 
 ```bash
-git clone https://github.com/TU_USUARIO_GITHUB/azuracast-live-listener-ip-manager.git
+git clone https://github.com/janux-xx/azuracast-live-listener-ip-manager.git
 cd azuracast-live-listener-ip-manager
 
 cp config.env.example config.env
