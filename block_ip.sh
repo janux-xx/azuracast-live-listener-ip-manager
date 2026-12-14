@@ -37,13 +37,53 @@ if ! docker inspect "$CONTAINER" >/dev/null 2>&1; then
     exit 1
 fi
 
+
 clear 2>/dev/null || true
 echo "============================================"
 echo "     AZURACAST - LISTENER IP MANAGER"
 echo "============================================"
 echo
+echo "1) LIST BANNED IP ADDRESSES"
+echo "2) CONTINUE TO IP MANAGEMENT"
+echo "0) EXIT"
+echo
+
+read -r -p "Choose an option: " INITIAL_OPTION
+
+case "$INITIAL_OPTION" in
+    1)
+        echo
+        echo "============================================"
+        echo "          CURRENT BAN FILE"
+        echo "============================================"
+        echo
+
+        docker exec "$CONTAINER" cat "$BAN_FILE"
+
+        echo
+        echo "Finished."
+        exit 0
+        ;;
+
+    2)
+        echo
+        echo "Continuing to IP management..."
+        echo
+        ;;
+
+    0)
+        echo "Operation cancelled."
+        exit 0
+        ;;
+
+    *)
+        echo "Invalid option."
+        exit 1
+        ;;
+esac
 
 read -r -p "Enter an IPv4 or IPv6 address: " IP
+
 
 if ! IP="$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1].strip()))' "$IP" 2>/dev/null)"; then
     echo "ERROR: Invalid IP address."
