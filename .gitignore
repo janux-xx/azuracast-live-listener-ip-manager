@@ -1,0 +1,4 @@
+config.env
+*.bak.*
+*.log
+.DS_Store
