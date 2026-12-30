@@ -43,7 +43,7 @@ echo "============================================"
 echo "     AZURACAST - LISTENER IP MANAGER"
 echo "============================================"
 echo
-echo "1) LIST BANNED IP ADDRESSES"
+echo "1) LIST BANNED IP ADDRESSES (using less)"
 echo "2) CONTINUE TO IP MANAGEMENT"
 echo "0) EXIT"
 echo
@@ -58,7 +58,7 @@ case "$INITIAL_OPTION" in
         echo "============================================"
         echo
 
-        docker exec "$CONTAINER" cat "$BAN_FILE"
+        docker exec "$CONTAINER" cat "$BAN_FILE" | less
 
         echo
         echo "Finished."
